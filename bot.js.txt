@@ -1,0 +1,24 @@
+const mineflayer = require('mineflayer')
+
+const bot = mineflayer.createBot({
+  host: 'Fatik20122222222222.aternos.me:51545',
+  port: 51545,
+  username: 'AFK_Bot'
+})
+
+bot.on('spawn', () => {
+  console.log('Bot joined server!')
+})
+
+bot.on('chat', (username, message) => {
+  if (username === bot.username) return
+
+  if (message === 'hi') {
+    bot.chat('hello 👋')
+  }
+})
+
+bot.on('end', () => {
+  console.log('Disconnected... reconnecting')
+  setTimeout(() => process.exit(1), 5000)
+})
